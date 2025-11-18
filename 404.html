@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面未找到 - {{ system_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .error-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .error-code {
+            font-size: 72px;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        .error-details {
+            color: #6c757d;
+            margin-bottom: 30px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            {% if system_logo %}<img src="{{ system_logo }}" alt="公司logo" class="logo">{% endif %}
+            <h1>{{ system_title }}</h1>
+        </div>
+        
+        <div class="error-container">
+            <div class="error-code">404</div>
+            <h2>页面未找到</h2>
+            <p class="error-message">您请求的页面不存在或已被移除</p>
+            
+            <div class="error-details">
+                请求的URL: <code>{{ request.path }}</code>
+            </div>
+            
+            <div class="possible-causes">
+                <h3>可能的原因:</h3>
+                <ul style="text-align: left; max-width: 400px; margin: 0 auto;">
+                    <li>URL拼写错误</li>
+                    <li>页面已被删除或移动</li>
+                    <li>您没有访问权限</li>
+                    <li>链接已过期</li>
+                </ul>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="{{ url_for('index') }}" class="btn primary">返回首页</a>
+                <a href="javascript:history.back()" class="btn secondary">返回上一页</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
